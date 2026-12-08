@@ -1,0 +1,9 @@
+@model IEnumerable<Workshop>
+@{ ViewData["Title"] = "Сервизи"; }
+<h1>Сервизи</h1>
+<div class="grid">
+    @foreach (var workshop in Model)
+    {
+        <article class="card"><h2>@workshop.Name</h2><p>@workshop.Description</p></article>
+    }
+</div>

@@ -1,0 +1,17 @@
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a asp-area="" asp-controller="Maintenance" asp-action="Index">Моят гараж</a>
+    @if (User.IsInRole("Administrator"))
+    {
+        <a asp-area="Admin" asp-controller="Guides" asp-action="Index">Администрация</a>
+        <a asp-area="Admin" asp-controller="Bookings" asp-action="Index">Заявки</a>
+    }
+    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+        <button class="link-button" type="submit">Изход</button>
+    </form>
+}
+else
+{
+    <a asp-area="" asp-controller="Account" asp-action="Login">Вход</a>
+    <a class="button small" asp-area="" asp-controller="Account" asp-action="Register">Регистрация</a>
+}

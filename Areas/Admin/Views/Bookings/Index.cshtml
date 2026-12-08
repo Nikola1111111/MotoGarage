@@ -1,0 +1,20 @@
+@model IEnumerable<WorkshopBooking>
+@{ ViewData["Title"] = "Заявки за сервиз"; }
+<h1>Заявки за сервиз</h1>
+@if (!Model.Any())
+{
+    <p>Все още няма заявки.</p>
+}
+<div class="grid">
+@foreach (var booking in Model)
+{
+    <article class="card">
+        <h2>@booking.Entry.Guide.Title</h2>
+        <p>@booking.Email · @Html.DisplayFor(_ => booking.Entry.Status)</p>
+        <p>Мотоциклет: @(booking.Entry.Motorcycle ?? "—")</p>
+    <p>Предпочитана дата: @(booking.Entry.PreferredDate?.ToString("dd.MM.yyyy") ?? "—")</p>
+        <p>Потвърден час: @(booking.Entry.ScheduledAt?.ToString("dd.MM.yyyy HH:mm") ?? "—")</p>
+        <a asp-action="Edit" asp-route-id="@booking.Entry.GuideId" asp-route-userId="@booking.Entry.UserId">Управлявай заявката</a>
+    </article>
+}
+</div>

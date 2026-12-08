@@ -1,0 +1,21 @@
+@model CatalogPage
+@{ ViewData["Title"] = "Управление на задачи"; }
+<div class="heading"><h1>Управление на задачи</h1><a class="button" asp-action="Edit">Добави задача</a></div>
+<form class="filters panel" method="get">
+    <label>Търсене<input type="search" name="query" maxlength="120" value="@Model.Filter.Query" /></label>
+    <button class="button" type="submit">Търси</button>
+</form>
+<div class="grid">
+    @foreach (var guide in Model.Items)
+    {
+        <article class="card"><h2>@guide.Title</h2><p>@guide.Category.Name</p><div class="actions">
+            <a asp-action="Edit" asp-route-id="@guide.Id">Редактирай</a>
+            <a class="danger" asp-action="Delete" asp-route-id="@guide.Id">Изтрий</a>
+        </div></article>
+    }
+</div>
+@if (Model.Total == 0)
+{
+    <p>Няма намерени задачи.</p>
+}
+<partial name="_Pagination" model="Model" />

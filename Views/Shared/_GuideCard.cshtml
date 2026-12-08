@@ -1,0 +1,13 @@
+@model Guide
+<article class="card guide-card">
+    <div class="guide-top">
+        <span class="pill">@Model.Category.Name</span>
+        <span class="meta">@Model.Minutes мин.</span>
+    </div>
+    <h3><a asp-area="" asp-controller="Catalog" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a></h3>
+    <p class="guide-description">@Model.Description</p>
+    <div class="card-footer">
+        <div><small>@Model.Workshop.Name</small><strong>@(Model.Cost == 0 ? "Без разход" : $"≈ {Model.Cost:0.00} €")</strong></div>
+        <a class="arrow-link" asp-area="" asp-controller="Catalog" asp-action="Details" asp-route-id="@Model.Id" aria-label="Детайли за @Model.Title"><span class="diagonal-arrow" aria-hidden="true"></span></a>
+    </div>
+</article>

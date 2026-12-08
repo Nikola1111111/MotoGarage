@@ -1,0 +1,47 @@
+@model CatalogPage
+@{
+    ViewData["Title"] = "Каталог";
+    var categories = (IEnumerable<Category>)ViewBag.Categories;
+}
+<header class="catalog-header">
+    <h1>Каталог за поддръжка</h1>
+    <p>Намери задача за мотора си и заяви дата за обслужване.</p>
+</header>
+<div class="catalog-layout">
+    <aside class="catalog-sidebar">
+        <nav class="panel category-nav" aria-label="Филтрирай по категория">
+            <h2>Категории</h2>
+            <a asp-action="Index" asp-route-query="@Model.Filter.Query" asp-route-level="@Model.Filter.Level"
+               aria-current="@(Model.Filter.CategoryId is null ? "page" : null)">Всички задачи</a>
+            @foreach (var category in categories)
+            {
+                <a asp-action="Index" asp-route-categoryId="@category.Id" asp-route-query="@Model.Filter.Query"
+                   asp-route-level="@Model.Filter.Level" aria-current="@(Model.Filter.CategoryId == category.Id ? "page" : null)">@category.Name</a>
+            }
+        </nav>
+    </aside>
+    <section aria-label="Резултати">
+        <form method="get" class="filters panel">
+            <input type="hidden" name="categoryId" value="@Model.Filter.CategoryId" />
+            <label>Търсене<input type="search" name="query" value="@Model.Filter.Query" maxlength="120" placeholder="Например верига" /></label>
+            <label>Ниво<select name="level"><option value="">Всички</option>
+                <option value="Beginner" selected="@(Model.Filter.Level == GuideLevel.Beginner)">Начинаещи</option>
+                <option value="Intermediate" selected="@(Model.Filter.Level == GuideLevel.Intermediate)">Средно</option>
+                <option value="Advanced" selected="@(Model.Filter.Level == GuideLevel.Advanced)">Напреднали</option>
+            </select></label>
+            <button class="button" type="submit">Търси</button>
+        </form>
+        <p class="results-count">Намерени задачи: <strong>@Model.Total</strong></p>
+        @if (Model.Total == 0)
+        {
+            <div class="panel"><h2>Няма съвпадения</h2><p>Промени търсенето или <a asp-action="Index">изчисти филтрите</a>.</p></div>
+        }
+        <div class="grid guide-grid">
+            @foreach (var guide in Model.Items)
+            {
+                <partial name="_GuideCard" model="guide" />
+            }
+        </div>
+        <partial name="_Pagination" model="Model" />
+    </section>
+</div>

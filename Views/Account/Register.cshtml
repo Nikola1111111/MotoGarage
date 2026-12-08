@@ -1,0 +1,17 @@
+@model Credentials
+@{ ViewData["Title"] = "Регистрация"; }
+<section class="panel prose">
+    <h1>Създай профил</h1>
+    <p>Заявявай обслужване и следи статуса на мотора си.</p>
+    <form class="stack" asp-action="Register" method="post" data-validate>
+        <div asp-validation-summary="All"></div>
+        <label>Имейл<input asp-for="Email" type="email" autocomplete="username" maxlength="254" required /></label>
+        <label>Парола
+            <input asp-for="Password" autocomplete="new-password" maxlength="128" aria-describedby="password-guide" required />
+            <small id="password-guide">От 12 до 128 знака, поне една латинска буква и една цифра.</small>
+        </label>
+        <p id="password-error" class="danger" role="alert" hidden></p>
+        <button class="button" type="submit">Регистрация</button>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScripts" /> }

@@ -1,0 +1,17 @@
+@model CatalogPage
+@if (Model.PageCount > 1)
+{
+    <nav class="pagination" aria-label="Страници">
+        @if (Model.Filter.Page > 1)
+        {
+            <a class="button secondary" asp-action="Index" asp-route-page="@(Model.Filter.Page - 1)"
+               asp-route-query="@Model.Filter.Query" asp-route-categoryId="@Model.Filter.CategoryId" asp-route-level="@Model.Filter.Level">Назад</a>
+        }
+        <span>Страница @Model.Filter.Page от @Model.PageCount</span>
+        @if (Model.Filter.Page < Model.PageCount)
+        {
+            <a class="button secondary" asp-action="Index" asp-route-page="@(Model.Filter.Page + 1)"
+               asp-route-query="@Model.Filter.Query" asp-route-categoryId="@Model.Filter.CategoryId" asp-route-level="@Model.Filter.Level">Напред</a>
+        }
+    </nav>
+}

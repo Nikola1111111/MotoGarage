@@ -1,0 +1,9 @@
+@model IEnumerable<Category>
+@{ ViewData["Title"] = "Категории"; }
+<h1>Категории</h1>
+<div class="grid">
+    @foreach (var category in Model)
+    {
+        <article class="card"><h2>@category.Name</h2><p>@category.Description</p><a asp-action="Index" asp-route-categoryId="@category.Id">Задачи →</a></article>
+    }
+</div>

@@ -1,0 +1,17 @@
+@model GuideInput
+@{ ViewData["Title"] = ViewBag.GuideId is null ? "Нова задача" : "Редактиране на задача"; }
+<section class="panel prose">
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-action="Edit" asp-route-id="@ViewBag.GuideId" class="stack" data-validate>
+        <div asp-validation-summary="All"></div>
+        <label>Заглавие<input asp-for="Title" maxlength="120" required /></label>
+        <label>Описание<textarea asp-for="Description" maxlength="2000" required></textarea></label>
+        <label>Минути<input asp-for="Minutes" min="1" max="1000" required /></label>
+        <label>Разход в евро<input asp-for="Cost" type="number" step="0.01" min="0" max="100000" required /></label>
+        <label>Ниво<select asp-for="Level" asp-items="Html.GetEnumSelectList<GuideLevel>()"></select></label>
+        <label>Категория<select asp-for="CategoryId" asp-items="ViewBag.Categories" required><option value="">Избери категория</option></select></label>
+        <label>Сервиз<select asp-for="WorkshopId" asp-items="ViewBag.Workshops" required><option value="">Избери сервиз</option></select></label>
+        <button type="submit" class="button">Запази</button>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScripts" /> }

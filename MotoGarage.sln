@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoGarage", "MotoGarage.csproj", "{81D72F65-B04C-4ECE-A8F8-DCE235D98A62}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoGarage.Tests", "Tests\MotoGarage.Tests.csproj", "{5B041F18-DB06-4ED4-B36A-03EA9C8EE679}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{81D72F65-B04C-4ECE-A8F8-DCE235D98A62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81D72F65-B04C-4ECE-A8F8-DCE235D98A62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81D72F65-B04C-4ECE-A8F8-DCE235D98A62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81D72F65-B04C-4ECE-A8F8-DCE235D98A62}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B041F18-DB06-4ED4-B36A-03EA9C8EE679}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B041F18-DB06-4ED4-B36A-03EA9C8EE679}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B041F18-DB06-4ED4-B36A-03EA9C8EE679}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B041F18-DB06-4ED4-B36A-03EA9C8EE679}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

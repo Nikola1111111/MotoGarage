@@ -1,0 +1,43 @@
+@model GuideDetails
+@{ ViewData["Title"] = Model.Guide.Title; }
+<div class="catalog-header">
+    <a class="text-action" asp-action="Index" asp-route-categoryId="@Model.Guide.CategoryId">← @Model.Guide.Category.Name</a>
+    <h1>@Model.Guide.Title</h1>
+</div>
+<div class="details-layout">
+    <section class="panel details-copy">
+        <h2>Какво включва</h2>
+        <p>@Model.Guide.Description</p>
+        <dl class="facts">
+            <div><dt>Сервиз</dt><dd>@Model.Guide.Workshop.Name</dd></div>
+            <div><dt>Продължителност</dt><dd>@Model.Guide.Minutes мин.</dd></div>
+            <div><dt>Трудност</dt><dd>@Html.DisplayFor(model => model.Guide.Level)</dd></div>
+        </dl>
+    </section>
+    <aside class="panel booking-panel">
+        <h2>Заяви обслужване</h2>
+        <p>Ориентировъчен разход <strong>@(Model.Guide.Cost == 0 ? "Без разход" : $"{Model.Guide.Cost:0.00} €")</strong></p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="button" asp-controller="Maintenance" asp-action="Request" asp-route-id="@Model.Guide.Id">Избери удобна дата <span class="diagonal-arrow" aria-hidden="true"></span></a>
+        }
+        else
+        {
+            <a class="button" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Влез, за да заявиш час <span class="diagonal-arrow" aria-hidden="true"></span></a>
+        }
+        <small>Потвърденият от сервиза час ще се появи в „Моят гараж“.</small>
+    </aside>
+</div>
+<section class="section-block">
+    <h2>Оценки</h2>
+    @if (Model.Reviews.Count == 0)
+    {
+        <p>Все още няма оценки за тази задача.</p>
+    }
+    <div class="grid">
+        @foreach (var review in Model.Reviews)
+        {
+            <article class="card"><strong>@review.Rating / 5</strong><p>@review.Comment</p></article>
+        }
+    </div>
+</section>

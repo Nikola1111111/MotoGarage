@@ -1,0 +1,10 @@
+@model Guide
+@{ ViewData["Title"] = "Изтриване на задача"; }
+<section class="panel prose">
+    <h1>Изтриване на задача</h1>
+    <p>„@Model.Title“ и свързаните оценки и записи в личните списъци ще бъдат изтрити.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="actions">
+        <button class="button destructive" type="submit">Изтрий задачата</button>
+        <a asp-action="Index">Отказ</a>
+    </form>
+</section>

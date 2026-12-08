@@ -1,0 +1,12 @@
+@model ReviewInput
+@{ ViewData["Title"] = "Оценка на задача"; }
+<section class="panel prose">
+    <h1>Оценка на задача</h1>
+    <form class="stack" asp-action="Review" asp-route-id="@ViewBag.GuideId" method="post" data-validate>
+        <div asp-validation-summary="All"></div>
+        <label>Оценка<input asp-for="Rating" min="1" max="5" required /></label>
+        <label>Коментар<textarea asp-for="Comment" maxlength="500" required></textarea></label>
+        <button type="submit" class="button">Запази оценката</button>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScripts" /> }

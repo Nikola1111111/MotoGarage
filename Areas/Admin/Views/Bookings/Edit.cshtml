@@ -1,0 +1,36 @@
+@model WorkshopBooking
+@{
+    ViewData["Title"] = "Управление на заявка";
+    var entry = Model.Entry;
+    var scheduled = entry.ScheduledAt?.ToString("yyyy-MM-ddTHH:mm");
+}
+<section class="panel prose">
+    <h1>@entry.Guide.Title</h1>
+    <p>@Model.Email · @Html.DisplayFor(_ => entry.Status)</p>
+    <p>Мотоциклет: @(entry.Motorcycle ?? "—")</p>
+    <p>Предпочитана дата: @(entry.PreferredDate?.ToString("dd.MM.yyyy") ?? "—")</p>
+    <div asp-validation-summary="All"></div>
+    @if (entry.ScheduledAt is null || entry.Status == MaintenanceStatus.Planned)
+    {
+        <form class="stack" asp-action="Edit" asp-route-id="@entry.GuideId" asp-route-userId="@entry.UserId" method="post">
+            <input type="hidden" name="Status" value="Planned" />
+            <label>Потвърдена дата и час (българско време)
+                <input type="datetime-local" name="ScheduledAt" value="@(scheduled ?? (entry.PreferredDate?.ToString("yyyy-MM-dd") is { } date ? date + "T09:00" : ""))" required />
+            </label>
+            <button type="submit" class="button">Потвърди час</button>
+        </form>
+    }
+    @if (entry.ScheduledAt.HasValue)
+    {
+        <p>Потвърден час: @entry.ScheduledAt.Value.ToString("dd.MM.yyyy HH:mm")</p>
+        @if (entry.Status is MaintenanceStatus.Planned or MaintenanceStatus.InProgress)
+        {
+            var starting = entry.Status == MaintenanceStatus.Planned;
+            <form asp-action="Edit" asp-route-id="@entry.GuideId" asp-route-userId="@entry.UserId" method="post">
+                <input type="hidden" name="Status" value="@(starting ? "InProgress" : "Completed")" />
+                <input type="hidden" name="ScheduledAt" value="@entry.ScheduledAt.Value.ToString("yyyy-MM-ddTHH:mm:ss.fffffff")" />
+                <button type="submit" class="button secondary">@(starting ? "Започни обслужването" : "Отбележи като завършена")</button>
+            </form>
+        }
+    }
+</section>

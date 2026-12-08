@@ -1,0 +1,11 @@
+@model Credentials
+@{ ViewData["Title"] = "Вход"; }
+<section class="panel prose">
+    <h1>Влез в профила си</h1>
+    <form class="stack" asp-action="Login" method="post" data-validate>
+        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+        <partial name="_Credentials" model="Model" />
+        <button class="button" type="submit">Вход</button>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScripts" /> }

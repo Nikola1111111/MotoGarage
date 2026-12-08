@@ -1,0 +1,40 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!doctype html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17201c" />
+    <title>@ViewData["Title"] · MotoGarage</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="shell nav" aria-label="Основна навигация">
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index"><span>MG</span>MotoGarage</a>
+            <div class="nav-links">
+                <a asp-area="" asp-controller="Catalog" asp-action="Index"
+                   aria-current="@(controller == "Catalog" && action is "Index" or "Details" ? "page" : null)">Каталог</a>
+                <a asp-area="" asp-controller="Catalog" asp-action="Workshops"
+                   aria-current="@(controller == "Catalog" && action == "Workshops" ? "page" : null)">Сервизи</a>
+                <partial name="_Session" />
+            </div>
+        </nav>
+    </header>
+    <main class="shell @(controller == "Home" && action == "Index" ? "home-shell" : "")">@RenderBody()</main>
+    <footer class="site-footer">
+        <div class="shell footer">
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index"><span>MG</span>MotoGarage</a>
+            <div class="actions">
+                <a asp-area="" asp-controller="Catalog" asp-action="Index">Каталог</a>
+                <a asp-area="" asp-controller="Catalog" asp-action="Workshops">Сервизи</a>
+                <a asp-area="" asp-controller="Home" asp-action="About">За проекта</a>
+            </div>
+        </div>
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

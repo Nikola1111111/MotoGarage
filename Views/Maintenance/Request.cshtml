@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Заявка за обслужване";
+    var guide = (Guide)ViewBag.Guide;
+    DateOnly? preferredDate = ViewBag.PreferredDate;
+}
+<section class="panel prose">
+    <h1>Заяви обслужване</h1>
+    <p>@guide.Title · @guide.Workshop.Name</p>
+    <p>Посочи удобна дата. Сервизът ще определи точния час и ще го видиш в „Моят гараж“.</p>
+    <form class="stack" asp-action="Request" asp-route-id="@guide.Id" method="post">
+        <div asp-validation-summary="All"></div>
+        <label>Марка и модел на мотора
+            <input type="text" name="motorcycle" value="@ViewBag.Motorcycle" maxlength="100" placeholder="Например Suzuki RM-Z 450" required />
+        </label>
+        <label>Предпочитана дата
+            <input type="date" name="preferredDate" value="@preferredDate?.ToString("yyyy-MM-dd")" required />
+        </label>
+        <button class="button" type="submit">Изпрати заявка</button>
+    </form>
+</section>

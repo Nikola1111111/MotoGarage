@@ -1,0 +1,51 @@
+@model IEnumerable<MaintenanceEntry>
+@{ ViewData["Title"] = "Моят гараж"; }
+<header class="catalog-header">
+    <div class="heading"><h1>Моят гараж</h1><a class="button" asp-controller="Catalog" asp-action="Index">Ново обслужване <span class="diagonal-arrow" aria-hidden="true"></span></a></div>
+    <p>Проследи заявките си и виж потвърдените часове за сервиз.</p>
+</header>
+@if (!Model.Any())
+{
+    <p>Още нямаш заявки за обслужване. <a asp-controller="Catalog" asp-action="Index">Разгледай каталога.</a></p>
+}
+<div class="grid">
+    @foreach (var entry in Model)
+    {
+        <article class="card">
+            <h2><a asp-controller="Catalog" asp-action="Details" asp-route-id="@entry.GuideId">@entry.Guide.Title</a></h2>
+            <p class="pill">@Html.DisplayFor(_ => entry.Status)</p>
+            @if (entry.Motorcycle is { } motorcycle)
+            {
+                <p>Мотоциклет: @motorcycle</p>
+            }
+            @if (entry.PreferredDate is { } preferred)
+            {
+                <p>Предпочитана дата: @preferred.ToString("dd.MM.yyyy")</p>
+            }
+            @if (entry.ScheduledAt is { } scheduled)
+            {
+                <p>Потвърден час: <strong>@scheduled.ToString("dd.MM.yyyy HH:mm")</strong> (българско време)</p>
+            }
+            else
+            {
+                <p>Сервизът още не е потвърдил час.</p>
+            }
+            @if (entry.CanReview)
+            {
+                <form class="stack" asp-action="RecordOdometer" asp-route-id="@entry.GuideId" method="post">
+                    <label>Пробег при обслужване (км)
+                        <input type="number" name="kilometers" min="0" max="1000000" value="@entry.OdometerKm" />
+                    </label>
+                    <button class="button secondary" type="submit">Запази пробега</button>
+                </form>
+                <a asp-action="Review" asp-route-id="@entry.GuideId">Оцени обслужването</a>
+            }
+            @if (entry.Status == MaintenanceStatus.Requested)
+            {
+                <form asp-action="Remove" asp-route-id="@entry.GuideId" method="post">
+                    <button type="submit" class="link-button danger">Оттегли заявката</button>
+                </form>
+            }
+        </article>
+    }
+</div>

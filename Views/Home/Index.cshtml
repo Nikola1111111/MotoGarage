@@ -1,0 +1,46 @@
+@model GarageHome
+@{ ViewData["Title"] = "Начало"; }
+<section class="hero">
+    <img class="hero-photo" src="~/images/garage.webp" alt="Ендуро мотоциклет в сервиз" fetchpriority="high" />
+    <div class="hero-copy">
+        <h1>Гаражът преди пътя.</h1>
+        <p>Избери обслужване за мотора си, заяви удобна дата и виж потвърдения час в личния си гараж.</p>
+        <div class="actions">
+            <a class="button" asp-controller="Catalog" asp-action="Index">Избери обслужване <span class="diagonal-arrow" aria-hidden="true"></span></a>
+            <a class="button secondary" asp-controller="Maintenance" asp-action="Index">Моят гараж</a>
+        </div>
+    </div>
+</section>
+<nav class="category-rail" aria-label="Категории за поддръжка">
+    @foreach (var category in Model.Categories.OrderBy(category => category.Id))
+    {
+        <a asp-controller="Catalog" asp-action="Index" asp-route-categoryId="@category.Id">
+            <strong>@category.Name</strong>
+            <span>@category.Description</span>
+            <span class="route-arrow diagonal-arrow" aria-hidden="true"></span>
+        </a>
+    }
+</nav>
+@if (Model.Featured.Count > 0)
+{
+    <section class="section-block">
+        <div class="heading section-head">
+            <h2>Избери задача</h2>
+            <a class="text-action" asp-controller="Catalog" asp-action="Index">Всички задачи <span class="diagonal-arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="grid guide-grid">
+            @foreach (var guide in Model.Featured)
+            {
+                <partial name="_GuideCard" model="guide" />
+            }
+        </div>
+    </section>
+}
+<section class="booking-strip" aria-labelledby="booking-heading">
+    <h2 id="booking-heading">Как се заявява час?</h2>
+    <ol>
+        <li><strong>Избираш обслужване</strong><span>Посочваш мотор и предпочитана дата.</span></li>
+        <li><strong>Сервизът потвърждава</strong><span>Получаваш точен час в „Моят гараж“.</span></li>
+        <li><strong>Следиш статуса</strong><span>Виждаш кога обслужването е започнало и кога е готово.</span></li>
+    </ol>
+</section>
